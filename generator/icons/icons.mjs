@@ -62,7 +62,6 @@ export const iconsData = [
     "React_name": "ArrowCircleUpIcon",
     "Type": "Status",
     "Contextual_usage": "Represents status: an item (such as a VM) is up",
-    "Label": "Upgrade"
   },
   {
     "Style": "fas",
@@ -105,7 +104,6 @@ export const iconsData = [
       "React_name": "BellIcon",
       "Type": "Framework",
       "Contextual_usage": "Indicates the ability to open a notification drawer.",
-      "Label": "Notifications"
     },
     {
       "Style": "",
@@ -113,7 +111,7 @@ export const iconsData = [
       "React_name": "BellIcon",
       "Type": "Status",
       "Contextual_usage": "Represents status: default notification",
-      color: 'var(--pf-v6-global--primary-color--100)',
+      color: 'var(--pf-t--global--icon--color--brand--default)',
     },
     {
       "Style": "pficon",
@@ -157,7 +155,7 @@ export const iconsData = [
     "Type": ["Action","Status"],
     "Contextual_usage": "Indicates the ability to commit edited changes",
     "Extra_context": "Represents status: OK in content views such as a tables",
-    color: 'var(--pf-v6-global--success-color--100)',
+    color: 'var(--pf-t--global--icon--color--status--success--default)',
   },
   {
     "Style": "fas",
@@ -193,7 +191,6 @@ export const iconsData = [
     "React_name": "CogIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates availability of configurable settings",
-    "Label": "Settings"
   },
   {
     "Style": "fas",
@@ -229,14 +226,61 @@ export const iconsData = [
     "React_name": "CopyIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates the availability of a copy to clipboard function",
-    "Label": "Copy"
   },
   {
     "Style": "pficon",
     "Name": "pficon-critical-risk",
     "React_name": "CriticalRiskIcon",
     "Type": "Status",
-    "Contextual_usage": "Represents potential critical impact on a system or cluster",
+    "Contextual_usage": "Represents potential critical impact on a system or cluster. This is an old icon, going forward, use the pficon-severity-critical icon.",
+  },
+  {
+    "Style": "pficon",
+    "Name": "pficon-severity-critical",
+    "React_name": "SeverityCriticalIcon",
+    "Type": "Status",
+    "Contextual_usage": "Indicates the highest level of severity for an error or issue. This icon should be used instead of pficon-critical-risk for new implementations.",
+    color: 'var(--pf-t--global--icon--color--severity--critical--default)',
+  },
+  {
+    "Style": "pficon",
+    "Name": "pficon-severity-important",
+    "React_name": "SeverityImportantIcon",
+    "Type": "Status",
+    "Contextual_usage": "Indicates important severity for an error or issue.",
+    color: 'var(--pf-t--global--icon--color--severity--important--default)',
+  },
+  {
+    "Style": "pficon",
+    "Name": "pficon-severity-moderate",
+    "React_name": "SeverityModerateIcon",
+    "Type": "Status",
+    "Contextual_usage": "Indicates moderate severity for an error or issue.",
+    color: 'var(--pf-t--global--icon--color--severity--moderate--default)',
+  },
+  {
+    "Style": "pficon",
+    "Name": "pficon-severity-minor",
+    "React_name": "SeverityMinorIcon",
+    "Type": "Status",
+    "Contextual_usage": "Indicates minor severity for an error or issue.",
+    color: 'var(--pf-t--global--icon--color--severity--minor--default)',
+  },
+  {
+    "Style": "pficon",
+    "Name": "pficon-severity-none",
+    "React_name": "SeverityNoneIcon",
+    "Type": "Status",
+    "Contextual_usage": "Indicates no severity for an error or issue.",
+    color: 'var(--pf-t--global--icon--color--severity--none--default)',
+  },
+  {
+    "Style": "pficon",
+    "Name": "pficon-severity-undefined",
+    "React_name": "SeverityUndefinedIcon",
+    "Type": "Status",
+    "Contextual_usage": "Indicates undefined severity for an error or issue. Use if a severity level has not been determined yet, but is expected to change and be defined later.",
+    color: 'var(--pf-t--global--icon--color--severity--undefined--default)',
   },
   {
     "Style": "fas",
@@ -272,7 +316,6 @@ export const iconsData = [
     "React_name": "DownloadIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates a download function is available",
-    "Label": "Download"
   },
   {
     "Style": "fas",
@@ -280,7 +323,6 @@ export const iconsData = [
     "React_name": "EllipsisVIcon",
     "Type": "Framework",
     "Contextual_usage": "Indicates a contextual menu of actions or additional actions is available",
-    "Label": "More options"
   },
   {
     "Style": "fas",
@@ -288,7 +330,7 @@ export const iconsData = [
     "React_name": "ExclamationCircleIcon",
     "Type": "Status",
     "Contextual_usage": "Represents alert status: danger, major error or critical error",
-    color: 'var(--pf-v6-global--danger-color--100)',
+    color: 'var(--pf-t--global--icon--color--status--danger--default)',
   },
   {
     "Style": "fas",
@@ -296,7 +338,7 @@ export const iconsData = [
     "React_name": "ExclamationTriangleIcon",
     "Type": "Status",
     "Contextual_usage": "Represents alert status: warning",
-    color: 'var(--pf-v6-global--warning-color--100)',
+    color: 'var(--pf-t--global--icon--color--status--warning--default)',
   },
   {
     "Style": "fas",
@@ -419,7 +461,7 @@ export const iconsData = [
     "React_name": "InfoCircleIcon",
     "Type": "Status",
     "Contextual_usage": "Represents alert status: information",
-    color: 'var(--pf-v6-global--info-color--100)',
+    color: 'var(--pf-t--global--icon--color--status--info--default)',
   },
   {
     "Style": "fas",
@@ -489,14 +531,14 @@ export const iconsData = [
     "Name": "fa-minus",
     "React_name": "MinusIcon",
     "Type": "Action",
-    "Contextual_usage": "Indicates the ability to remove an item",
+    "Contextual_usage": "Indicates the ability to remove an item (such as a table row), decrease (in number input controls), or minimize",
   },
   {
     "Style": "fas",
     "Name": "fa-minus-circle",
     "React_name": "MinusCircleIcon",
     "Type": "Action",
-    "Contextual_usage": "Indicates the ability to remove an item (alt concept)",
+    "Contextual_usage": "Alternative option that indicates the ability to remove an item (such as a table row), decrease (in number input controls), or minimize",
   },
   {
     "Style": "fas",
@@ -518,7 +560,6 @@ export const iconsData = [
     "React_name": "PencilAltIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates the ability to edit an item",
-    "Label": "Edit"
   },
   {
     "Style": "fas",
@@ -610,7 +651,6 @@ export const iconsData = [
     "React_name": "SearchIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates that that user may perform a search",
-    "Label": "Search"
   },
   {
     "Style": "fas",
@@ -618,7 +658,6 @@ export const iconsData = [
     "React_name": "SearchMinusIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates the ability to zoom out",
-    "Label": "Search minus"
   },
   {
     "Style": "fas",
@@ -626,7 +665,6 @@ export const iconsData = [
     "React_name": "SearchPlusIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates the ability to zoom in",
-    "Label": "Search plus"
   },
   {
     "Style": "fas",
@@ -656,7 +694,13 @@ export const iconsData = [
     "React_name": "SyncAltIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates the availability of a sync action",
-    "Label": "Sync; Refresh; Running"
+  },
+  {
+    "Style": "fas",
+    "Name": "fa-star-icon",
+    "React_name": "StarIcon",
+    "Type": "Action",
+    "Contextual_usage": "Indicates that an item is marked as a favorite",
   },
   {
     "Style": "fas",
@@ -685,7 +729,6 @@ export const iconsData = [
     "React_name": "TaskIcon",
     "Type": "Framework, Object",
     "Contextual_usage": "Indicates the ability to open a task drawer. Also can represent tasks or activity.",
-    "Label": "Tasks"
   },
   {
     "Style": "fas",
@@ -727,8 +770,7 @@ export const iconsData = [
     "Name": "fa-trash",
     "React_name": "TrashIcon",
     "Type": "Action",
-    "Contextual_usage": "Indicates the ability to delete",
-    "Label": "Delete"
+    "Contextual_usage": "Indicates the ability to delete an item/element or remove an uploaded file",
   },
   {
     "Style": "fas",
@@ -989,7 +1031,6 @@ export const iconsData = [
     "React_name": "ExportIcon",
     "Type": "Action",
     "Contextual_usage": "Indicates the ability to export a file or other data",
-    "Label": "Export"
   },
   {
     "Style": "pficon",

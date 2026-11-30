@@ -1,6 +1,11 @@
 import {iconsData} from "./icons.mjs";
 import {iconsData as manualIconsData} from "./icons.manual.mjs";
 
+/// fixes for wrong names in the upstream definition
+const NAME_FIXES = {
+  "fa-star-icon": "fa-star",
+};
+
 class Generator {
   #known;
   #define = "";
@@ -20,7 +25,7 @@ class Generator {
     }
     this.#known.add(icon.React_name);
 
-    let className = icon.Name;
+    let className = NAME_FIXES[icon.Name] ?? icon.Name;
 
     // fix up based on style
 

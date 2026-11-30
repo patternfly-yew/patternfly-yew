@@ -75,8 +75,20 @@ pub enum Icon {
     CompressArrowsAlt,
     /// Indicates the availability of a copy to clipboard function
     Copy,
-    /// Represents potential critical impact on a system or cluster
+    /// Represents potential critical impact on a system or cluster. This is an old icon, going forward, use the pficon-severity-critical icon.
     CriticalRisk,
+    /// Indicates the highest level of severity for an error or issue. This icon should be used instead of pficon-critical-risk for new implementations.
+    SeverityCritical,
+    /// Indicates important severity for an error or issue.
+    SeverityImportant,
+    /// Indicates moderate severity for an error or issue.
+    SeverityModerate,
+    /// Indicates minor severity for an error or issue.
+    SeverityMinor,
+    /// Indicates no severity for an error or issue.
+    SeverityNone,
+    /// Indicates undefined severity for an error or issue. Use if a severity level has not been determined yet, but is expected to change and be defined later.
+    SeverityUndefined,
     /// Represents a container
     Cube,
     /// Represents a Kubernetes pod(s)
@@ -145,9 +157,9 @@ pub enum Icon {
     Memory,
     /// Represents the CPU of a device
     Microchip,
-    /// Indicates the ability to remove an item
+    /// Indicates the ability to remove an item (such as a table row), decrease (in number input controls), or minimize
     Minus,
-    /// Indicates the ability to remove an item (alt concept)
+    /// Alternative option that indicates the ability to remove an item (such as a table row), decrease (in number input controls), or minimize
     MinusCircle,
     /// Indicates the ability to pause. Should toggle with fa-play
     Pause,
@@ -194,6 +206,8 @@ pub enum Icon {
     SortAmountDownAlt,
     /// Indicates the availability of a sync action
     SyncAlt,
+    /// Indicates that an item is marked as a favorite
+    Star,
     /// Indicates the abiltiy to access or create a set of tags
     Tag,
     /// Represents data view content in a table format
@@ -212,7 +226,7 @@ pub enum Icon {
     Times,
     /// Indicates the ability to close the about modal
     TimesCircle,
-    /// Indicates the ability to delete
+    /// Indicates the ability to delete an item/element or remove an uploaded file
     Trash,
     /// Indicates an upload function is available
     Upload,
@@ -441,6 +455,12 @@ impl crate::core::AsClasses for Icon {
             Self::CompressArrowsAlt => classes.extend(super::fas("fa-compress-arrows-alt")),
             Self::Copy => classes.extend(super::fas("fa-copy")),
             Self::CriticalRisk => classes.extend(super::pf("pf-v6-pficon-critical-risk")),
+            Self::SeverityCritical => classes.extend(super::pf("pf-v6-pficon-severity-critical")),
+            Self::SeverityImportant => classes.extend(super::pf("pf-v6-pficon-severity-important")),
+            Self::SeverityModerate => classes.extend(super::pf("pf-v6-pficon-severity-moderate")),
+            Self::SeverityMinor => classes.extend(super::pf("pf-v6-pficon-severity-minor")),
+            Self::SeverityNone => classes.extend(super::pf("pf-v6-pficon-severity-none")),
+            Self::SeverityUndefined => classes.extend(super::pf("pf-v6-pficon-severity-undefined")),
             Self::Cube => classes.extend(super::fas("fa-cube")),
             Self::Cubes => classes.extend(super::fas("fa-cubes")),
             Self::Database => classes.extend(super::fas("fa-database")),
@@ -502,6 +522,7 @@ impl crate::core::AsClasses for Icon {
             Self::SortAmountDown => classes.extend(super::fas("fa-sort-amount-down")),
             Self::SortAmountDownAlt => classes.extend(super::fas("fa-sort-amount-down-alt")),
             Self::SyncAlt => classes.extend(super::fas("fa-sync-alt")),
+            Self::Star => classes.extend(super::fas("fa-star")),
             Self::Tag => classes.extend(super::fas("fa-tag")),
             Self::Table => classes.extend(super::fas("fa-table")),
             Self::TachometerAlt => classes.extend(super::fas("fa-tachometer-alt")),
