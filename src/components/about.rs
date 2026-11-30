@@ -1,7 +1,8 @@
 //! About modal
-use crate::prelude::{Button, ButtonVariant, Icon, use_backdrop, use_random_id};
+use crate::prelude::{
+    Button, ButtonVariant, Icon, Modal, ModalVariant, use_backdrop, use_random_id,
+};
 use yew::prelude::*;
-use yew_hooks::{use_click_away, use_event_with_window};
 
 /// Properties for [`About`]
 #[derive(Clone, PartialEq, Properties)]
@@ -26,6 +27,13 @@ pub struct AboutModalProperties {
     pub trademark: AttrValue,
     #[prop_or_default]
     pub onclose: Option<Callback<()>>,
+    /// Don't wrap the children in a content container (`pf-v6-c-content`)
+    ///
+    /// The content container styles plain HTML elements. This also applies to elements
+    /// rendered by components, e.g. a horizontal [`crate::prelude::DescriptionList`] will be
+    /// broken by the styles for `dl`. Set this to `true` in such cases.
+    #[prop_or_default]
+    pub has_no_content_container: bool,
 
     /// Additional attributes not included in PF React
     /// Disable closing the modal when the escape key is pressed
@@ -44,6 +52,13 @@ pub struct AboutModalProperties {
 /// > An **about modal** displays information about an application like product version number(s), as well as any appropriate legal text.
 ///
 /// See: <https://www.patternfly.org/components/about-modal>
+///
+/// The about modal is rendered inside a large [`Modal`], the same way PatternFly React does.
+/// Like the [`Modal`], it should be centered using a [`crate::prelude::Bullseye`] with
+/// `plain=true`.
+///
+/// Unless `has_no_content_container` is set, the children are wrapped in a content container
+/// (`pf-v6-c-content`), styling plain HTML elements.
 ///
 /// For a complete example, see the PatternFly Yew quickstart.
 ///
@@ -76,30 +91,6 @@ pub fn about_modal(props: &AboutModalProperties) -> Html {
         },
     );
 
-    // escape key
-    {
-        let disabled = props.disable_close_escape;
-        let onclose = onclose.clone();
-        use_event_with_window("keydown", move |e: KeyboardEvent| {
-            if !disabled && e.key() == "Escape" {
-                onclose.emit(());
-            }
-        });
-    }
-
-    // outside click
-    let node_ref = use_node_ref();
-
-    {
-        let disabled = props.disable_close_click_outside;
-        let onclose = onclose.clone();
-        use_click_away(node_ref.clone(), move |_: Event| {
-            if !disabled {
-                onclose.emit(());
-            }
-        });
-    }
-
     let style = if props.background_image_src.is_empty() {
         None
     } else {
@@ -113,11 +104,11 @@ pub fn about_modal(props: &AboutModalProperties) -> Html {
 
     let (aria_labelledby, aria_label, header) = if props.product_name.is_empty() {
         // if we don't have a product name, use the aria label
-        (None::<String>, Some(props.aria_label.clone()), html!())
+        (None, Some(props.aria_label.clone()), html!())
     } else {
         // if we have a product name, use it for the header, set the header id and ignore the label
         (
-            Some((*header_id).to_string()),
+            Some(AttrValue::from((*header_id).to_string())),
             None,
             html!(
                 <div class="pf-v6-c-about-modal-box__header">
@@ -129,44 +120,53 @@ pub fn about_modal(props: &AboutModalProperties) -> Html {
         )
     };
 
+    let body = if props.has_no_content_container {
+        props.children.clone()
+    } else {
+        html!(<div class="pf-v6-c-content">{ props.children.clone() }</div>)
+    };
+
     html!(
-        <div
+        <Modal
+            variant={ModalVariant::Large}
+            show_close=false
             id={props.id.clone()}
-            class={classes!("pf-v6-c-about-modal-box", props.class.clone())}
-            {style}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={aria_labelledby}
-            aria-label={aria_label}
-            ref={node_ref}
+            {aria_label}
+            {aria_labelledby}
+            onclose={props.onclose.clone()}
+            disable_close_escape={props.disable_close_escape}
+            disable_close_click_outside={props.disable_close_click_outside}
         >
-            if !props.brand_image_src.is_empty() {
-                <div class="pf-v6-c-about-modal-box__brand">
-                    <img
-                        class="pf-v6-c-about-modal-box__brand-image"
-                        src={props.brand_image_src.clone()}
-                        alt={props.brand_image_alt.clone()}
-                    />
-                </div>
-            }
             <div
-                class="pf-v6-c-about-modal-box__close"
+                class={classes!("pf-v6-c-about-modal-box", props.class.clone())}
+                {style}
             >
-                <Button
-                    variant={ButtonVariant::Plain}
-                    aria_label={props.close_button_aria_label.clone()}
-                    onclick={onclose.reform(|_|())}
-                >
-                    { Icon::Times }
-                </Button>
-            </div>
-            { header }
-            <div class="pf-v6-c-about-modal-box__content">
-                <div class="pf-v6-c-about-modal-box__body">{ props.children.clone() }</div>
-                if !props.trademark.is_empty() {
-                    <p class="pf-v6-c-about-modal-box__strapline">{ props.trademark.clone() }</p>
+                if !props.brand_image_src.is_empty() {
+                    <div class="pf-v6-c-about-modal-box__brand">
+                        <img
+                            class="pf-v6-c-about-modal-box__brand-image"
+                            src={props.brand_image_src.clone()}
+                            alt={props.brand_image_alt.clone()}
+                        />
+                    </div>
                 }
+                <div class="pf-v6-c-about-modal-box__close">
+                    <Button
+                        variant={ButtonVariant::Plain}
+                        aria_label={props.close_button_aria_label.clone()}
+                        onclick={onclose.reform(|_|())}
+                    >
+                        { Icon::Times }
+                    </Button>
+                </div>
+                { header }
+                <div class="pf-v6-c-about-modal-box__content">
+                    <div class="pf-v6-c-about-modal-box__body">{ body }</div>
+                    if !props.trademark.is_empty() {
+                        <p class="pf-v6-c-about-modal-box__strapline">{ props.trademark.clone() }</p>
+                    }
+                </div>
             </div>
-        </div>
+        </Modal>
     )
 }

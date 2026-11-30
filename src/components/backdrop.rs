@@ -38,13 +38,19 @@ use yew::prelude::*;
 ///     <div>
 ///       <button onclick={move |_| backdropper.open(Backdrop::new(
 ///         html! {
-///             <Bullseye>
+///             <Bullseye plain=true>
 ///                 <Modal
-///                     title={"Example modal"}
 ///                     variant={ ModalVariant::Medium }
-///                     description={"A description is used when you want to provide more info about the modal than the title is able to describe."}
+///                     aria_labelledby="example-modal-title"
 ///                 >
-///                     <p>{"The modal body can contain text, a form, any nested html will work."}</p>
+///                     <ModalHeader
+///                         title="Example modal"
+///                         title_id="example-modal-title"
+///                         description="A description is used when you want to provide more info about the modal than the title is able to describe."
+///                     />
+///                     <ModalBody>
+///                         <p>{"The modal body can contain text, a form, any nested html will work."}</p>
+///                     </ModalBody>
 ///                 </Modal>
 ///             </Bullseye>
 ///         }))
