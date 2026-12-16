@@ -96,11 +96,11 @@ pub fn skeleton(props: &SkeletonProperties) -> Html {
     let mut skeleton_styles = vec![props.style.to_string()];
     if let Some(val) = &props.width {
         let style = format!("--pf-v6-c-skeleton--Width: {};", val);
-        skeleton_styles.push(style.to_string());
+        skeleton_styles.push(style);
     }
     if let Some(val) = &props.height {
         let style = format!("--pf-v6-c-skeleton--Height: {};", val);
-        skeleton_styles.push(style.to_string());
+        skeleton_styles.push(style);
     }
 
     html!(

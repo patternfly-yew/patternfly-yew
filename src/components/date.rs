@@ -99,7 +99,7 @@ pub fn date_picker(props: &DatePickerProperties) -> Html {
     );
 
     let input_change = use_callback(
-        (value.clone(), string_value.clone(), props.onchange.clone()),
+        (value, string_value.clone(), props.onchange.clone()),
         |text: String, (value, string_value, onchange)| {
             let date = parse_date(&text).ok().flatten();
             string_value.set(text);

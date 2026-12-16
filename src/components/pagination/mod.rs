@@ -164,7 +164,7 @@ pub fn pagination(props: &PaginationProperties) -> Html {
     );
 
     let onchange = use_callback(
-        (input.clone(), input_text.clone(), max_page, current_page),
+        (input, input_text.clone(), max_page, current_page),
         |text: String, (input, input_text, max_page, current_page)| {
             input_text.set(Some(text.clone()));
 

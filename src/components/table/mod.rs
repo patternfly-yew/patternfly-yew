@@ -404,7 +404,7 @@ where
                     center={cell.center}
                     text_modifier={cell.text_modifier}
                 >
-                    { cell.content.clone() }
+                    { cell.content }
                 </TableData>
             )
         }) }

@@ -168,7 +168,7 @@ pub fn search_input(props: &SearchInputProperties) -> Html {
             focus_after_expand_change.clone(),
             props.expandable.clone(),
             input_ref.clone(),
-            expandable_toggle_ref.clone(),
+            expandable_toggle_ref,
         ),
         |(focus, expandable, input_ref, toggle_ref)| {
             if !**focus {
@@ -222,11 +222,11 @@ pub fn search_input(props: &SearchInputProperties) -> Html {
     } else if props.onsearch.is_some() {
         html! {
             <TextInputGroupWithExtraButtons
-                search_value={search_value.clone()}
-                focus_after_expand_change={focus_after_expand_change.clone()}
-                is_search_menu_open={is_search_menu_open.clone()}
-                ontoggle={ontoggle.clone()}
-                expand_toggle={expand_toggle.clone()}
+                search_value={search_value}
+                focus_after_expand_change={focus_after_expand_change}
+                is_search_menu_open={is_search_menu_open}
+                ontoggle={ontoggle}
+                expand_toggle={expand_toggle}
                 {input_ref}
                 props={props.clone()}
             />
@@ -234,8 +234,8 @@ pub fn search_input(props: &SearchInputProperties) -> Html {
     } else if props.expandable.is_some() {
         html! {
             <ExpandableInputGroup
-                search_value={search_value.clone()}
-                expand_toggle={expand_toggle.clone()}
+                search_value={search_value}
+                expand_toggle={expand_toggle}
                 {input_ref}
                 props={props.clone()}
             />
@@ -243,7 +243,7 @@ pub fn search_input(props: &SearchInputProperties) -> Html {
     } else {
         html! {
             <InnerTextInputGroup
-                search_value={search_value.clone()}
+                search_value={search_value}
                 {input_ref}
                 props={props.clone()}
             />
@@ -411,7 +411,7 @@ fn text_input_group_with_extra_buttons(props: &TextInputGroupWithExtraButtonsPro
     }
 
     let submit_button = if props.props.onsearch.is_some() {
-        let onsearchhandler = onsearchhandler.clone();
+        let onsearchhandler = onsearchhandler;
         let onclick = Callback::from(move |e: MouseEvent| onsearchhandler.emit(e.into()));
         html! {
             <InputGroupItem>

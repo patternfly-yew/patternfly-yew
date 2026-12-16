@@ -323,7 +323,7 @@ impl IntoPropValue<Html> for TabTitle {
     fn into_prop_value(self) -> Html {
         match self {
             TabTitle::String(s) => s.into(),
-            TabTitle::Html(html) => html.clone(),
+            TabTitle::Html(html) => html,
         }
     }
 }
