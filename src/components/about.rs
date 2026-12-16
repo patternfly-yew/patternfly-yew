@@ -76,20 +76,17 @@ pub struct AboutModalProperties {
 pub fn about_modal(props: &AboutModalProperties) -> Html {
     let backdrop = use_backdrop();
 
-    let onclose = use_memo(
-        (props.onclose.clone(), backdrop.clone()),
-        |(onclose, backdrop)| {
-            let onclose = onclose.clone();
-            let backdrop = backdrop.clone();
-            Callback::from(move |()| {
-                if let Some(onclose) = &onclose {
-                    onclose.emit(());
-                } else if let Some(backdrop) = &backdrop {
-                    backdrop.close();
-                }
-            })
-        },
-    );
+    let onclose = use_memo((props.onclose.clone(), backdrop), |(onclose, backdrop)| {
+        let onclose = onclose.clone();
+        let backdrop = backdrop.clone();
+        Callback::from(move |()| {
+            if let Some(onclose) = &onclose {
+                onclose.emit(());
+            } else if let Some(backdrop) = &backdrop {
+                backdrop.close();
+            }
+        })
+    });
 
     let style = if props.background_image_src.is_empty() {
         None

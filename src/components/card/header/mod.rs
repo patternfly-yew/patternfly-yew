@@ -116,14 +116,11 @@ struct ExpandToggleProperties {
 #[function_component(ExpandToggle)]
 fn expand_toggle(props: &ExpandToggleProperties) -> Html {
     let CardContext { card_id, .. } = use_context().expect("Couldn't get card context");
-    let onclick = use_callback(
-        (card_id.clone(), props.onexpand.clone()),
-        |_, (id, onexpand)| {
-            if let Some(f) = onexpand {
-                f.emit(id.clone())
-            }
-        },
-    );
+    let onclick = use_callback((card_id, props.onexpand.clone()), |_, (id, onexpand)| {
+        if let Some(f) = onexpand {
+            f.emit(id.clone())
+        }
+    });
     if props.onexpand.is_none() {
         return html!();
     }

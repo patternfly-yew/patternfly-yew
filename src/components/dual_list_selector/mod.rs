@@ -288,7 +288,7 @@ pub fn dual_list_selector<T: DualListSelectorItemRenderer>(
             }
             state.set(new_state);
             if let Some(f) = onoptionselect {
-                f.emit(args.clone())
+                f.emit(args)
             }
         })
     };
